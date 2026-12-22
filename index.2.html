@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solaries Schuster — kazualkazuality</title>
+  
+  <!-- Estilos essenciais incorporados para garantir 100% de precisão mesmo se houver cache -->
+  <style>
+    /* =====================================================
+       CABEÇALHO LATERAL ESQUERDO (ABAIXO DO NOME)
+       ===================================================== */
+    .site-header {
+      position: fixed !important;
+      top: 28px !important;
+      left: 32px !important;
+      z-index: 50 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 18px !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: auto !important;
+    }
+
+    .artist-name {
+      display: block !important;
+      font-size: 16px !important;
+      letter-spacing: 0.02em !important;
+      font-weight: normal !important;
+      color: #111 !important;
+      text-decoration: none !important;
+      margin: 0 !important;
+    }
+
+    .main-nav {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 7px !important;
+      font-size: 14px !important;
+    }
+
+    .main-nav .nav-link {
+      color: #111 !important;
+      text-decoration: none !important;
+      opacity: 0.85 !important;
+      padding: 2px 0 !important;
+    }
+
+    .main-nav .nav-link:hover,
+    .main-nav .nav-link.active {
+      opacity: 1 !important;
+      text-decoration: underline !important;
+      text-underline-offset: 4px !important;
+    }
+
+    /* =====================================================
+       CONTEÚDO PRINCIPAL (POSICIONADO À DIREITA DO MENU)
+       ===================================================== */
+    .main-content {
+      position: relative !important;
+      z-index: 10 !important;
+      margin-left: 210px !important;
+      margin-top: 28px !important;
+      margin-right: 32px !important;
+      margin-bottom: 60px !important;
+      max-width: 980px !important;
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 1px solid rgba(0, 0, 0, 0.08) !important;
+      padding: 36px 40px 60px !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04) !important;
+    }
+
+    body.is-home .main-content {
+      display: none !important;
+    }
+
+    /* =====================================================
+       FLASHES DE TATUAGEM (RIGOROSAMENTE 150px A 180px)
+       ===================================================== */
+    .flashes-section {
+      width: 100% !important;
+    }
+
+    .flashes-grid {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 20px 18px !important;
+      align-items: start !important;
+    }
+
+    .flash-card {
+      width: 160px !important;
+      max-width: 180px !important;
+      min-width: 150px !important;
+      margin: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    .flash-image-link {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 160px !important;
+      height: 180px !important;
+      max-width: 180px !important;
+      max-height: 180px !important;
+      background: #ffffff !important;
+      border: 1px solid rgba(0, 0, 0, 0.1) !important;
+      padding: 8px !important;
+      cursor: zoom-in !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+
+    .flash-image-link img {
+      max-width: 100% !important;
+      max-height: 100% !important;
+      width: auto !important;
+      height: auto !important;
+      object-fit: contain !important;
+      display: block !important;
+    }
+
+    .flash-card figcaption {
+      margin-top: 6px !important;
+      font-size: 12.5px !important;
+      line-height: 1.3 !important;
+    }
+
+    .flash-status {
+      display: inline-block !important;
+      font-size: 11px !important;
+      color: #666 !important;
+    }
+
+    /* =====================================================
+       LIGHTBOX (TOTALMENTE ESCONDIDO POR PADRÃO)
+       ===================================================== */
+    .lightbox {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 1000 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      background: rgba(255, 255, 255, 0.98) !important;
+      display: none !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 30px !important;
+      box-sizing: border-box !important;
+    }
+
+    .lightbox:target {
+      display: flex !important;
+    }
+
+    .lightbox-content {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      max-width: 90vw !important;
+      max-height: 85vh !important;
+    }
+
+    .lightbox-content img {
+      max-width: 85vw !important;
+      max-height: 75vh !important;
+      width: auto !important;
+      height: auto !important;
+      object-fit: contain !important;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .site-header {
+        position: static !important;
+        padding: 20px 16px 10px !important;
+      }
+      .main-nav {
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        gap: 12px !important;
+      }
+      .main-content {
+        margin: 16px !important;
+        padding: 24px 18px 40px !important;
+      }
+    }
+  </style>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="is-home">
+
+  <!-- =====================================================
+       PLANO DE FUNDO INFINITO (VÍDEO / GIF / JPG / PNG)
+       ===================================================== -->
+  <div class="site-bg" id="siteBg" aria-hidden="true">
+    <div class="bg-track" id="bgTrack">
+      <div class="bg-tile bg-tile-prev">
+        <img class="bg-media" src="backgrounds/fundo-exemplo.jpg" alt="Plano de Fundo">
+      </div>
+      <div class="bg-tile bg-tile-curr">
+        <img class="bg-media" src="backgrounds/fundo-exemplo.jpg" alt="Plano de Fundo">
+      </div>
+      <div class="bg-tile bg-tile-next">
+        <img class="bg-media" src="backgrounds/fundo-exemplo.jpg" alt="Plano de Fundo">
+      </div>
+    </div>
+    <div class="bg-overlay"></div>
+  </div>
+
+
+  <!-- =====================================================
+       CABEÇALHO LATERAL ESQUERDO (ABAIXO DO NOME)
+       ===================================================== -->
+  <header class="site-header">
+    <a class="artist-name" href="#home" title="Voltar ao início">Solaries Schuster</a>
+
+    <nav class="main-nav">
+      <a href="#trabalhos" class="nav-link" data-tab="trabalhos">trabalhos</a>
+      <a href="#videos" class="nav-link" data-tab="videos">vídeo</a>
+      <a href="#livros" class="nav-link" data-tab="livros">livros</a>
+      <a href="#escritos" class="nav-link" data-tab="escritos">escritos</a>
+      <a href="#catalogo" class="nav-link" data-tab="catalogo">catálogo</a>
+      <a href="#sobre" class="nav-link" data-tab="sobre">sobre</a>
+    </nav>
+  </header>
+
+
+  <!-- =====================================================
+       CONTEÚDO PRINCIPAL (ABAS DE NAVEGAÇÃO)
+       ===================================================== -->
+  <main id="mainContent" class="main-content">
+
+    <button id="closeTabBtn" class="close-tab-btn" aria-label="Fechar aba e voltar ao início" title="Fechar">×</button>
+
+    <!-- =====================================================
+         ABA: TRABALHOS (DESENHOS / OBRAS)
+         ===================================================== -->
+    <section id="trabalhos" class="tab-pane">
+      <div class="works-grid">
+
+        <!-- OBRA 01 -->
+        <figure class="work work-large">
+          <a href="#obra-01" class="work-image">
+            <img src="imagens/image (4).png" alt="S/T, 2026" loading="lazy">
+          </a>
+          <figcaption>
+            <i>S/T</i>, 2026<br>
+            desenho / 170x1143px
+          </figcaption>
+        </figure>
+
+        <!-- OBRA 02 -->
+        <figure class="work work-large">
+          <a href="#obra-02" class="work-image">
+            <img src="imagens/image (3).png" alt="S/T, 2026" loading="lazy">
+          </a>
+          <figcaption>
+            <i>S/T</i>, 2026<br>
+            desenho / 681x1134px
+          </figcaption>
+        </figure>
+
+        <!-- OBRA 03 -->
+        <figure class="work work-large">
+          <a href="#obra-03" class="work-image">
+            <img src="imagens/IMG_0204.jpg" alt="S/T, 2024" loading="lazy">
+          </a>
+          <figcaption>
+            <i>S/T</i>, 2024<br>
+            desenho / 1242x1305px
+          </figcaption>
+        </figure>
+
+        <!-- OBRA 04 -->
+        <figure class="work work-large">
+          <a href="#obra-04" class="work-image">
+            <img src="imagens/img005.jpg" alt="S/T, 2025" loading="lazy">
+          </a>
+          <figcaption>
+            <i>S/T</i>, 2025<br>
+            desenho / 5871x4176px
+          </figcaption>
+        </figure>
+
+        <!-- OBRA 05 -->
+        <figure class="work work-large">
+          <a href="#obra-05" class="work-image">
+            <img src="imagens/img033.jpg" alt="S/T, 2025" loading="lazy">
+          </a>
+          <figcaption>
+            <i>S/T</i>, 2025<br>
+            desenho / 3047x3184px
+          </figcaption>
+        </figure>
+
+        <!-- OBRA 06 -->
+        <figure class="work work-large">
+          <a href="#obra-06" class="work-image">
+            <img src="imagens/img032 (1).jpg" alt="S/T, 2024" loading="lazy">
+          </a>
+          <figcaption>
+            <i>S/T</i>, 2024<br>
+            desenho / 2959x3408px
+          </figcaption>
+        </figure>
+
+        <!-- OBRA 07 -->
+        <figure class="work work-large">
+          <a href="#obra-07" class="work-image">
+            <img src="imagens/IMG_0203.jpg" alt="chão 250324, 2024" loading="lazy">
+          </a>
+          <figcaption>
+            <i>chão 250324</i>, 2024<br>
+            desenho / 1242x123px
+          </figcaption>
+        </figure>
+
+        <!-- OBRA 08 -->
+        <figure class="work work-large">
+          <a href="#obra-08" class="work-image">
+            <img src="imagens/IMG_0202.jpg" alt="chão 250324, 2024" loading="lazy">
+          </a>
+          <figcaption>
+            <i>chão 250324</i>, 2024<br>
+            desenho / 1242x123px
+          </figcaption>
+        </figure>
+
+       
+<!-- OBRA 09 -->
+<figure class="work work-large">
+  <a href="#obra-09" class="work-image">
+    <img src="imagens/IMG_0201.jpg" alt="060324 6 cadeiras 6 cabeças, 2024" loading="lazy">
+  </a>
+  <figcaption>
+    <i>060324 6 cadeiras 6 cabeças</i>, 2024<br>
+    desenho / 1242x123px
+  </figcaption>
+</figure>
+
+<!-- OBRA 10 -->
+<figure class="work work-large">
+  <a href="#obra-10" class="work-image">
+    <img src="imagens/IMG_3026fsfss.png" alt="S/T, 2026" loading="lazy">
+  </a>
+  <figcaption>
+    <i>S/T</i>, 2026<br>
+    fotografia manipulada
+  </figcaption>
+</figure>
+
+<!-- OBRA 11 -->
+<figure class="work work-large">
+  <a href="#obra-11" class="work-image">
+    <img src="imagens/capa.png" alt="S/T, 2026" loading="lazy">
+  </a>
+  <figcaption>
+    <i>S/T</i>, 2026<br>
+    fotografia manipulada
+  </figcaption>
+</figure>
+
+<!-- OBRA 12 -->
+<figure class="work work-large">
+  <a href="#obra-12" class="work-image">
+    <img src="imagens/Inverter 2fffffffffffff.png" alt="S/T, 2026" loading="lazy">
+  </a>
+  <figcaption>
+    <i>S/T</i>, 2026<br>
+    fotografia manipulada
+  </figcaption>
+</figure>
+
+<!-- OBRA 13 -->
+<figure class="work work-large">
+  <a href="#obra-13" class="work-image">
+    <img src="imagens/Inverter 1ssssssssssssssssssssssssssssss.png" alt="S/T, 2026" loading="lazy">
+  </a>
+  <figcaption>
+    <i>S/T</i>, 2026<br>
+    fotografia manipulada
+  </figcaption>
+</figure>
+
+<!-- OBRA 14 -->
+<figure class="work work-large">
+  <a href="#obra-14" class="work-image">
+    <img src="imagens/img006.jpg" alt="S/T, 2026" loading="lazy">
+  </a>
+  <figcaption>
+    <i>S/T</i>, 2026<br>
+    fotografia manipulada
+  </figcaption>
+</figure>
+
+<!-- OBRA 15 -->
+<figure class="work work-large">
+  <a href="#obra-15" class="work-image">
+    <img src="imagens/image (6).png" alt="S/T, 2026" loading="lazy">
+  </a>
+  <figcaption>
+    <i>S/T</i>, 2026<br>
+    desenho
+  </figcaption>
+</figure>
+
+<!-- OBRA 16 -->
+<figure class="work work-large">
+  <a href="#obra-16" class="work-image">
+    <img src="imagens/image (2).png" alt="S/T, 2026" loading="lazy">
+  </a>
+  <figcaption>
+    <i>S/T</i>, 2026<br>
+    desenho
+  </figcaption>
+</figure>
+
+<!-- OBRA 17 -->
+<figure class="work work-large">
+  <a href="#obra-17" class="work-image">
+    <img src="imagens/img001 (1).jpg" alt="S/T, 2025" loading="lazy">
+  </a>
+  <figcaption>
+    <i>S/T</i>, 2025<br>
+    colagem manual
+  </figcaption>
+</figure>
+      </div>
+    </section>
+
+    <!-- ABA: VÍDEO -->
+    <section id="videos" class="tab-pane">
+      <div class="videos-grid">
+        <figure class="video-work">
+          <div class="video-container">
+            <iframe
+              src="https://player.vimeo.com/video/1216190846"
+              frameborder="0"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption>
+            <i>PARA SEMPRE GRAVADO NA MEMÓRIA</i>, 2026<br>
+            vídeo, 03'19"
+          </figcaption>
+        </figure>
+        <figure class="video-work">
+          <div class="video-container">
+            <iframe
+              src="imagens/IMG_5964 (1).mp4"
+              frameborder="0"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption>
+            <i>AS PALAVRAS</i>, 2026<br>
+            vídeo, 0'20"
+          </figcaption>
+        </figure>
+        <figure class="video-work">
+          <div class="video-container">
+            <iframe
+              src="imagens/INABTO 1.mp4"
+              frameborder="0"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption>
+            <i>inabto I</i>, 2026<br>
+            vídeo, 4'
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         ABA: LIVROS DE ARTISTA
+         ===================================================== -->
+    <section id="livros" class="tab-pane">
+      <div class="books-grid">
+
+        <!-- Para adicionar um livro: coloque o PDF na pasta livros/ e copie este bloco, trocando nome, capa e título -->
+        <a class="book-card" href="livros/a-vigilia.pdf" target="_blank" rel="noopener">
+          <div class="book-cover-wrap">
+            <img src="livros/a-vigilia/paginas/pagina-01.jpg" alt="Capa de A Vigília">
+          </div>
+          <div class="book-meta">
+            <i>A Vigília</i>, 2024<br>
+            livro de artista · 17 páginas<br>
+            <span class="read-action">abrir PDF</span>
+          </div>
+        </a>
+
+       
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         ABA: ESCRITOS
+         ===================================================== -->
+    <section id="escritos" class="tab-pane">
+      <div class="writings-list">
+
+        <article class="writing-entry">
+          <header class="writing-header">
+            <h3>Trechos  Perdidos #1</h3>
+            <span class="writing-year">2025</span>
+          </header>
+          <div class="writing-body">
+            <p>
+              como uma onça indo caçar, tão formosa
+              </p>
+              sedenta comprime sua presença 
+              </p>
+              fazendo-a distinta daqueles que
+            </p>
+             sabem ou não sabem, correu.
+              </p>
+              chegou mansa e como de seu instinto primeiro 
+            </p>
+            foi caçar sua fome.
+            <p>
+              
+            </p>
+          </div>
+        </article>
+
+        <article class="writing-entry">
+          <header class="writing-header">
+            <h3>Trechos Perdidos #2</h3>
+            <span class="writing-year">2025</span>
+          </header>
+          <div class="writing-body">
+            <p>
+             e então revirando
+            </p>
+            fazendo alvoroço
+            </p>
+            assim como um lobo miando pra lua
+            </p>
+            faz a soltura de suas garraas e as expôs 
+            </p>
+            num gesto tão rápido que quase imperceptivelmente
+            </p>
+            não sente o êxito de estar ali
+            </p>
+            e logo depois 
+            </p>
+            já sai correndo como quem precisa ver  
+            </p>
+            o fluido gotejando
+            </p>
+            imaparavelmente 
+            </p>
+            para aqueles que tem a sensisbilidade de ovir,
+            </p>
+            gritou
+            </p>
+            </p>
+            -BASTA!
+            </p>
+
+           </p>
+          </div>
+        </article>
+
+        <article class="writing-entry">
+          <header class="writing-header">
+            <h3>Trechos Perdidos #3</h3>
+            <span class="writing-year">2025</span>
+          </header>
+          <div class="writing-body">
+            <p>
+              sem conseguir distinguir o que
+             <p>
+               foi e o que pssou deu impulso 
+               <p>
+                 para se servir e permaneceu
+                 <p>
+                   estático, preso, emaranhado
+                   <p>
+                 </p>
+             
+             </p>
+          </div>
+        </article>
+
+       <article class="writing-entry">
+          <header class="writing-header">
+            <h3>EmAltoEBomTom</h3>
+            <span class="writing-year">2025</span>
+          </header>
+          <div class="writing-body">
+            <p>
+              os dias tem se misturado e o tepo passa e 
+              </p>
+              meu corpo mesmo nutrido permanece
+              </p>
+              jogado
+            </p>
+             interditado
+              </p>
+              e as minhas coisas para onde elas vão e onde 
+            </p>
+            eu fico quando não me sai uma palavra da
+            <p>
+            boca e quando eu não conseguir levantar e 
+           <p>
+            quando eu não puder mais sair do lugar
+           <p>
+            cristalizado e quando eu não puder mais 
+            <p>
+            falar por mim e minha mente debilitada
+            <p>
+            me deixar aqui e agora me parece já
+            <p>
+            não tenho mais consciência
+            <p>
+            não me levanto mas desejo me erguer e 
+            <p>
+            sentir meu corpo
+            <p>
+            <p>
+            ai que sensação boa seria a de ver enfim
+            <p>
+            satisfeita as minhas moribundas vontades
+            <p>
+              
+            </p>
+          </div>
+        </article>
+
+      
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         ABA: CATÁLOGO (FLASHES DE TATUAGEM — 150px A 180px)
+         ===================================================== -->
+    <section id="catalogo" class="tab-pane">
+      <div class="flashes-section">
+        
+        <header class="flashes-header" style="margin-bottom: 24px; padding-bottom: 14px; border-bottom: 1px solid rgba(0,0,0,0.1);">
+          <h2 style="font-size: 17px; font-weight: normal; margin: 0 0 6px;">flashes de tatuagem</h2>
+          <p class="flashes-desc" style="font-size: 13.5px; color: #666; margin: 0; line-height: 1.5;">
+            desenhos autorais disponíveis para tatuar · para agendamento, orçamentos ou projetos exclusivos, entre em contato via <a href="mailto:solarium.solaries@gmail.com" style="text-decoration: underline;">e-mail</a> ou <a href="https://www.instagram.com/kazualkazuality/" target="_blank" rel="noopener" style="text-decoration: underline;">instagram</a>
+          </p>
+        </header>
+
+        <div class="flashes-grid">
+
+          <!-- FLASH 01 -->
+          <figure class="flash-card">
+            <a href="#flash-01" class="flash-image-link" title="Clique para ampliar">
+              <img src="flashes/catalogo 1.png" alt="Flash 01" loading="lazy">
+            </a>
+            <figcaption>
+              <i>Flash 01</i><br>
+              <span class="flash-status">disponível</span>
+            </figcaption>
+          </figure>
+
+          <!-- FLASH 02 -->
+          <figure class="flash-card">
+            <a href="#flash-02" class="flash-image-link" title="Clique para ampliar">
+              <img src="flashes/catalogo 2.png" alt="Flash 02" loading="lazy">
+            </a>
+            <figcaption>
+              <i>Flash 02</i><br>
+              <span class="flash-status">disponível</span>
+            </figcaption>
+          </figure>
+
+          <!-- FLASH 03 -->
+          <figure class="flash-card">
+            <a href="#flash-03" class="flash-image-link" title="Clique para ampliar">
+              <img src="flashes/catalogo 3.png" alt="Flash 03" loading="lazy">
+            </a>
+            <figcaption>
+              <i>Flash 03</i><br>
+              <span class="flash-status">disponível</span>
+            </figcaption>
+          </figure>
+
+          <!-- FLASH 04 -->
+          <figure class="flash-card">
+            <a href="#flash-04" class="flash-image-link" title="Clique para ampliar">
+              <img src="flashes/catalogo 4.png" alt="Flash 04" loading="lazy">
+            </a>
+            <figcaption>
+              <i>Flash 04</i><br>
+              <span class="flash-status">disponível</span>
+            </figcaption>
+          </figure>
+
+          <!-- FLASH 05 -->
+          <figure class="flash-card">
+            <a href="#flash-05" class="flash-image-link" title="Clique para ampliar">
+              <img src="flashes/catalogo 5.png" alt="Flash 05" loading="lazy">
+            </a>
+            <figcaption>
+              <i>Flash 05</i><br>
+              <span class="flash-status">disponível</span>
+            </figcaption>
+          </figure>
+
+          <!-- FLASH 06 -->
+          <figure class="flash-card">
+            <a href="#flash-06" class="flash-image-link" title="Clique para ampliar">
+              <img src="imagens/IMG_1633çl copiar 43.png" alt="Flash 06" loading="lazy">
+            </a>
+            <figcaption>
+              <i>Flash 06</i><br>
+              <span class="flash-status">disponível</span>
+            </figcaption>
+          </figure>
+
+          <!-- FLASH 07 -->
+          <figure class="flash-card">
+            <a href="#flash-07" class="flash-image-link" title="Clique para ampliar">
+              <img src="imagens/IMG_1633çl copiar 4.png" alt="Flash 07" loading="lazy">
+            </a>
+            <figcaption>
+              <i>Flash 07</i><br>
+              <span class="flash-status">disponível</span>
+            </figcaption>
+          </figure>
+
+           <!-- FLASH 08 -->
+          <figure class="flash-card">
+            <a href="#flash-08" class="flash-image-link" title="Clique para ampliar">
+              <img src="imagens/IMG_0196.jpg" alt="Flash 08" loading="lazy">
+            </a>
+            <figcaption>
+              <i>Flash 08</i><br>
+              <span class="flash-status">disponível</span>
+            </figcaption>
+          </figure>
+
+          <!-- FLASH 09 -->
+          <figure class="flash-card">
+            <a href="#flash-09" class="flash-image-link" title="Clique para ampliar">
+              <img src="imagens/IMG_0198.jpg" alt="Flash 09" loading="lazy">
+            </a>
+            <figcaption>
+              <i>Flash 09</i><br>
+              <span class="flash-status">disponível</span>
+            </figcaption>
+          </figure>
+
+          <!-- FLASH 10 -->
+          <figure class="flash-card">
+            <a href="#flash-10" class="flash-image-link" title="Clique para ampliar">
+              <img src="imagens/IMG_0309.png" alt="Flash 10" loading="lazy">
+            </a>
+            <figcaption>
+              <i>Flash 10</i><br>
+              <span class="flash-status">disponível</span>
+            </figcaption>
+          </figure>
+
+          <!-- FLASH 11 -->
+          <figure class="flash-card">
+            <a href="#flash-11" class="flash-image-link" title="Clique para ampliar">
+              <img src="imagens/IMG_3024.PNG" alt="Flash 11" loading="lazy">
+            </a>
+            <figcaption>
+              <i>Flash 11</i><br>
+              <span class="flash-status">disponível</span>
+            </figcaption>
+          </figure>
+
+          <!-- FLASH 12 -->
+          <figure class="flash-card">
+            <a href="#flash-12" class="flash-image-link" title="Clique para ampliar">
+              <img src="imagens/Prancheta 1.png" alt="Flash 12" loading="lazy">
+            </a>
+            <figcaption>
+              <i>Flash 12</i><br>
+              <span class="flash-status">disponível</span>
+            </figcaption>
+          </figure>
+
+          <!-- FLASH 13 -->
+          <figure class="flash-card">
+            <a href="#flash-13" class="flash-image-link" title="Clique para ampliar">
+              <img src="imagens/Sem Título-2 (1).png" alt="Flash 13" loading="lazy">
+            </a>
+            <figcaption>
+              <i>Flash 13</i><br>
+              <span class="flash-status">disponível</span>
+            </figcaption>
+          </figure>
+
+          
+         
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         ABA: SOBRE
+         ===================================================== -->
+    <section id="sobre" class="tab-pane">
+      <div class="about-grid">
+
+        <div class="about-column">
+          <p class="about-lead">
+            -----------------
+          </p>
+          <p>
+          --------------------------
+          </p>
+          <p class="about-location">
+            Florianópolis, Santa Catarina. Brasil.
+          </p>
+        </div>
+
+        <div class="about-column about-contact">
+          <h3>contato</h3>
+          <p>
+            <a href="mailto:solarium.solaries@gmail.com" class="contact-link">
+              solarium.solaries@gmail.com
+            </a>
+          </p>
+
+          <h3>redes & plataformas</h3>
+          <ul class="social-links">
+            <li>
+              <a href="https://www.instagram.com/kazualkazuality/" target="_blank" rel="noopener noreferrer">
+                instagram ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://vimeo.com/user261875958?fl=pp&fe=sh"_blank" rel="noopener noreferrer">
+                vimeo ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://soundcloud.com/orhayo?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"_blank" rel="noopener noreferrer">
+                soundcloud ↗
+              </a>
+            </li>
+          </ul>
+
+          <div class="about-colophon">
+            <small>© 2026 Kazualkazuality </small>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       VISUALIZAÇÃO AMPLIADA DAS OBRAS (LIGHTBOX)
+       ===================================================== -->
+
+
+  <!-- =====================================================
+       LIGHTBOXES DOS FLASHES DE TATUAGEM
+       ===================================================== -->
+  <div id="flash-01" class="lightbox">
+    <a href="#catalogo" class="lightbox-close" title="Fechar">×</a>
+    <div class="lightbox-content">
+      <img src="flashes/catalogo 1.png" alt="Flash 01">
+      <div class="lightbox-caption"><i>Flash 01</i> · disponível para tatuar</div>
+    </div>
+  </div>
+
+  <div id="flash-02" class="lightbox">
+    <a href="#catalogo" class="lightbox-close" title="Fechar">×</a>
+    <div class="lightbox-content">
+      <img src="flashes/catalogo 2.png" alt="Flash 02">
+      <div class="lightbox-caption"><i>Flash 02</i> · disponível para tatuar</div>
+    </div>
+  </div>
+
+  <div id="flash-03" class="lightbox">
+    <a href="#catalogo" class="lightbox-close" title="Fechar">×</a>
+    <div class="lightbox-content">
+      <img src="flashes/catalogo 3.png" alt="Flash 03">
+      <div class="lightbox-caption"><i>Flash 03</i> · disponível para tatuar</div>
+    </div>
+  </div>
+
+  <div id="flash-04" class="lightbox">
+    <a href="#catalogo" class="lightbox-close" title="Fechar">×</a>
+    <div class="lightbox-content">
+      <img src="flashes/catalogo 4.png" alt="Flash 04">
+      <div class="lightbox-caption"><i>Flash 04</i> · disponível para tatuar</div>
+    </div>
+  </div>
+
+  <div id="flash-05" class="lightbox">
+    <a href="#catalogo" class="lightbox-close" title="Fechar">×</a>
+    <div class="lightbox-content">
+      <img src="flashes/catalogo 5.png" alt="Flash 05">
+      <div class="lightbox-caption"><i>Flash 05</i> · disponível para tatuar</div>
+    </div>
+  </div>
+
+  <div id="flash-06" class="lightbox">
+    <a href="#catalogo" class="lightbox-close" title="Fechar">×</a>
+    <div class="lightbox-content">
+      <img src="flashes/flash-06.jpg" alt="Flash 06">
+      <div class="lightbox-caption"><i>Flash 06</i> · disponível para tatuar</div>
+    </div>
+  </div>
+
+  <div id="flash-07" class="lightbox">
+    <a href="#catalogo" class="lightbox-close" title="Fechar">×</a>
+    <div class="lightbox-content">
+      <img src="flashes/flash-07.png" alt="Flash 07">
+      <div class="lightbox-caption"><i>Flash 07</i> · disponível para tatuar</div>
+    </div>
+  </div>
+
+  <div id="flash-08" class="lightbox">
+    <a href="#catalogo" class="lightbox-close" title="Fechar">×</a>
+    <div class="lightbox-content">
+      <img src="flashes/flash-08.png" alt="Flash 08">
+      <div class="lightbox-caption"><i>Flash 08</i> · disponível para tatuar</div>
+    </div>
+  </div>
+
+  <div id="flash-09" class="lightbox">
+    <a href="#catalogo" class="lightbox-close" title="Fechar">×</a>
+    <div class="lightbox-content">
+      <img src="flashes/flash-09.png" alt="Flash 09">
+      <div class="lightbox-caption"><i>Flash 09</i> · disponível para tatuar</div>
+    </div>
+  </div>
+
+  <div id="flash-10" class="lightbox">
+    <a href="#catalogo" class="lightbox-close" title="Fechar">×</a>
+    <div class="lightbox-content">
+      <img src="flashes/flash-10.png" alt="Flash 10">
+      <div class="lightbox-caption"><i>Flash 10</i> · disponível para tatuar</div>
+    </div>
+  </div>
+
+  <div id="visor" class="lightbox" role="dialog" aria-modal="true" aria-label="Obra ampliada">
+    <a href="#trabalhos" class="lightbox-close" title="Fechar">×</a>
+    <button type="button" class="visor-seta visor-ant" aria-label="Obra anterior">‹</button>
+    <div class="lightbox-content">
+      <img alt="">
+      <div class="lightbox-caption"></div>
+      <div class="visor-contador"></div>
+    </div>
+    <button type="button" class="visor-seta visor-prox" aria-label="Próxima obra">›</button>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="galeria.js"></script>
+</body>
+</html>
