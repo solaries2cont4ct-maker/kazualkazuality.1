@@ -1,0 +1,642 @@
+/* =====================================================
+   ESTILOS GERAIS & VARIÁVEIS
+   ===================================================== */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #111111;
+  --muted-color: #666666;
+  --border-color: #111111;
+  --border-light: rgba(0, 0, 0, 0.1);
+  --panel-bg: rgba(255, 255, 255, 0.96);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 16px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-home {
+  overflow: hidden;
+  cursor: grab;
+}
+
+body.is-home:active {
+  cursor: grabbing;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+
+/* =====================================================
+   PLANO DE FUNDO INFINITO
+   ===================================================== */
+.site-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg-color);
+}
+
+.bg-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.bg-tile {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-tile-prev { top: -100%; }
+.bg-tile-curr { top: 0; }
+.bg-tile-next { top: 100%; }
+
+.bg-media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+  transition: opacity 0.3s ease;
+}
+
+video.bg-media,
+.bg-media.cover-mode {
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+
+body.tab-open .bg-overlay {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+
+/* =====================================================
+   CABEÇALHO LATERAL ESQUERDO
+   ===================================================== */
+.site-header {
+  position: fixed;
+  top: 28px;
+  left: 32px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  margin: 0;
+  width: auto;
+}
+
+.artist-name {
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  font-weight: normal;
+  display: block;
+  line-height: 1.2;
+}
+
+.main-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 14px;
+}
+
+.main-nav .nav-link {
+  position: relative;
+  padding: 2px 0;
+  opacity: 0.85;
+}
+
+.main-nav .nav-link:hover,
+.main-nav .nav-link.active {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* =====================================================
+   CONTEÚDO PRINCIPAL
+   ===================================================== */
+.main-content {
+  position: relative;
+  z-index: 10;
+  margin-left: 210px;
+  margin-top: 28px;
+  margin-bottom: 60px;
+  margin-right: 32px;
+  max-width: 980px;
+  background: var(--panel-bg);
+  border: 1px solid var(--border-light);
+  padding: 36px 40px 60px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+body.is-home .main-content {
+  display: none !important;
+}
+
+.close-tab-btn {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--text-color);
+  cursor: pointer;
+  padding: 4px 8px;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+.close-tab-btn:hover {
+  opacity: 1;
+}
+
+.tab-pane {
+  display: none;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+
+/* =====================================================
+   GRADE DE TRABALHOS (DESENHOS / OBRAS)
+   ===================================================== */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 36px;
+  row-gap: 100px;
+  align-items: start;
+}
+
+.work {
+  margin: 0;
+}
+
+.work img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.work figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #333;
+}
+
+.work-large { grid-column: 1 / 8; }
+.work-small { grid-column: 9 / 13; margin-top: 80px; }
+.work-wide { grid-column: 2 / 12; }
+.work-medium { grid-column: 1 / 6; margin-top: 20px; }
+.work-offset { grid-column: 7 / 12; margin-top: 100px; }
+.work-large-right { grid-column: 4 / 13; }
+
+.work-image {
+  display: block;
+  cursor: zoom-in;
+}
+
+.work-image img {
+  transition: opacity 0.2s ease;
+}
+
+.work-image:hover img {
+  opacity: 0.8;
+}
+
+
+/* =====================================================
+   VÍDEOS
+   ===================================================== */
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 40px;
+}
+
+.video-work { margin: 0; }
+
+.video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.video-container iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-work figcaption {
+  margin-top: 12px;
+  font-size: 13.5px;
+}
+
+
+/* =====================================================
+   LIVROS DE ARTISTA
+   ===================================================== */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 36px 28px;
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+}
+
+.book-cover-wrap {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #f4f2ec;
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.book-cover-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.book-meta {
+  margin-top: 10px;
+  font-size: 13.5px;
+}
+
+.read-action {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  text-decoration: underline;
+}
+
+
+/* =====================================================
+   ESCRITOS / TEXTOS
+   ===================================================== */
+.writings-list {
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.writing-entry {
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.writing-entry:last-child {
+  border-bottom: none;
+}
+
+.writing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.writing-header h3 {
+  font-size: 18px;
+  font-weight: normal;
+  margin: 0;
+}
+
+.writing-year {
+  font-size: 13px;
+  color: var(--muted-color);
+}
+
+.writing-body p {
+  font-size: 15.5px;
+  line-height: 1.65;
+  margin: 0 0 14px;
+  text-align: justify;
+}
+
+
+/* =====================================================
+   CATÁLOGO (FLASHES — 150px A 180px)
+   ===================================================== */
+.flashes-section {
+  width: 100%;
+}
+
+.flashes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 18px;
+  align-items: start;
+}
+
+.flash-card {
+  width: 160px;
+  max-width: 180px;
+  min-width: 150px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.flash-image-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 180px;
+  max-width: 180px;
+  max-height: 180px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 8px;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.flash-image-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.flash-image-link img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.flash-card figcaption {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.flash-status {
+  display: inline-block;
+  font-size: 11px;
+  color: #666;
+}
+
+
+/* =====================================================
+   SOBRE
+   ===================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.about-column p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+
+.about-lead {
+  font-size: 18px !important;
+}
+
+.about-location {
+  color: var(--muted-color);
+  font-size: 14px !important;
+}
+
+.about-contact h3 {
+  font-size: 14px;
+  font-weight: normal;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+  color: var(--muted-color);
+}
+
+.contact-link {
+  font-size: 15px;
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+.social-links {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.social-links a {
+  font-size: 15px;
+}
+
+.about-colophon {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+  color: var(--muted-color);
+  font-size: 12px;
+}
+
+
+/* =====================================================
+   LIGHTBOX (OCULTO POR PADRÃO, ABRE COM :TARGET)
+   ===================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.98);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.lightbox:target {
+  display: flex;
+}
+
+.lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 90vw;
+  max-height: 85vh;
+}
+
+.lightbox-content img {
+  max-width: 85vw;
+  max-height: 75vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  margin-top: 14px;
+  font-size: 13.5px;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 26px;
+  font-size: 30px;
+  line-height: 1;
+  text-decoration: none;
+  z-index: 1001;
+  color: var(--text-color);
+  opacity: 0.6;
+}
+
+.lightbox-close:hover {
+  opacity: 1;
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE
+   ===================================================== */
+@media (max-width: 768px) {
+  .site-header {
+    position: static;
+    padding: 20px 16px 10px;
+    gap: 12px;
+  }
+
+  .main-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .main-content {
+    margin: 16px;
+    padding: 24px 18px 40px;
+  }
+
+  .works-grid {
+    grid-template-columns: 1fr;
+    row-gap: 60px;
+  }
+
+  .work-large,
+  .work-small,
+  .work-wide,
+  .work-medium,
+  .work-offset,
+  .work-large-right {
+    grid-column: auto;
+    margin-top: 0;
+  }
+
+  .videos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .books-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+  }
+
+  .flashes-grid {
+    gap: 14px;
+  }
+
+  .flash-card {
+    width: 140px;
+  }
+
+  .flash-image-link {
+    width: 140px !important;
+    height: 160px !important;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
